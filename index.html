@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stock Broker Client Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section id="loginView" class="login-view" aria-labelledby="loginTitle">
+      <div class="brand-panel">
+        <p class="eyebrow">Client trading workspace</p>
+        <h1 id="loginTitle">Stock Broker Client Dashboard</h1>
+        <p class="intro">Monitor client watchlists, subscribe by ticker, and track simulated market movement in a live operations dashboard.</p>
+        <div class="login-market-preview" aria-label="Market preview">
+          <div class="preview-header">
+            <span>Market pulse</span>
+            <strong>Live simulation</strong>
+          </div>
+          <div class="preview-chart">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div class="preview-quotes">
+            <span>NVDA <strong>+1.42%</strong></span>
+            <span>TSLA <strong>-0.38%</strong></span>
+            <span>AMZN <strong>+0.74%</strong></span>
+          </div>
+        </div>
+        <div class="login-highlights" aria-label="Application features">
+          <span>Client-specific watchlists</span>
+          <span>1s market simulation</span>
+          <span>Independent browser sessions</span>
+        </div>
+      </div>
+
+      <form id="loginForm" class="login-card">
+        <div class="login-card-top">
+          <span class="login-badge">Broker Access</span>
+          <span class="login-status">Ready</span>
+        </div>
+        <p class="eyebrow">Session access</p>
+        <h2>Open client session</h2>
+        <p class="login-helper">Use any email to create a separate saved watchlist for that client.</p>
+        <label for="emailInput">Client email</label>
+        <div class="login-row">
+          <input id="emailInput" name="email" type="email" autocomplete="email" placeholder="alice@example.com" required>
+          <button type="submit">Log in</button>
+        </div>
+        <p id="loginError" class="form-message" role="alert"></p>
+        <div class="sample-users" aria-label="Suggested demo users">
+          <span>Try:</span>
+          <button class="sample-user" type="button" data-email="alice@example.com">Alice</button>
+          <button class="sample-user" type="button" data-email="bob@example.com">Bob</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="dashboardView" class="dashboard-view hidden" aria-labelledby="dashboardTitle">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Client account</p>
+          <h1 id="dashboardTitle">Client Market Monitor</h1>
+          <p class="dashboard-subtitle">Realtime subscription workspace with independent client sessions.</p>
+        </div>
+        <div class="account-actions">
+          <span id="marketStatus" class="status-pill">Connecting</span>
+          <span id="userEmail" class="user-email"></span>
+          <button id="logoutButton" class="ghost-button" type="button">Logout</button>
+        </div>
+      </header>
+
+      <section class="summary-grid" aria-label="Dashboard summary">
+        <article class="metric">
+          <div class="metric-icon">S</div>
+          <div>
+            <span class="metric-label">Subscribed</span>
+            <strong id="subscriptionCount">0</strong>
+          </div>
+        </article>
+        <article class="metric">
+          <div class="metric-icon">V</div>
+          <div>
+            <span class="metric-label">Watchlist value</span>
+            <strong id="watchlistValue">$0.00</strong>
+          </div>
+        </article>
+        <article class="metric">
+          <div class="metric-icon">M</div>
+          <div>
+            <span class="metric-label">Best mover</span>
+            <strong id="bestMover">--</strong>
+          </div>
+        </article>
+        <article class="metric">
+          <div class="metric-icon">T</div>
+          <div>
+            <span class="metric-label">Last market tick</span>
+            <strong id="lastTick">--:--:--</strong>
+          </div>
+        </article>
+      </section>
+
+      <section class="workspace-grid">
+        <section class="tool-panel" aria-labelledby="subscribeTitle">
+          <div class="section-heading tight">
+            <div>
+              <p class="eyebrow">Subscribe</p>
+              <h2 id="subscribeTitle">Add stocks by ticker</h2>
+            </div>
+            <span class="small-note">Supported: GOOG, TSLA, AMZN, META, NVDA</span>
+          </div>
+
+          <form id="subscribeForm" class="subscribe-form">
+            <input id="tickerInput" name="ticker" type="text" maxlength="5" placeholder="Type ticker, e.g. TSLA" autocomplete="off">
+            <button type="submit">Subscribe</button>
+          </form>
+
+          <div id="stockButtons" class="stock-buttons" aria-label="Supported stock subscriptions"></div>
+          <p id="dashboardMessage" class="dashboard-message" role="status"></p>
+        </section>
+
+        <aside class="activity-panel" aria-labelledby="activityTitle">
+          <div class="section-heading tight">
+            <div>
+              <p class="eyebrow">Audit trail</p>
+              <h2 id="activityTitle">Activity feed</h2>
+            </div>
+            <button id="clearFeedButton" class="ghost-button compact-button" type="button">Clear</button>
+          </div>
+          <ol id="activityFeed" class="activity-feed"></ol>
+        </aside>
+      </section>
+
+      <section class="quotes-section" aria-labelledby="quotesTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Streaming quotes</p>
+            <h2 id="quotesTitle">Subscribed stocks</h2>
+          </div>
+          <div class="view-actions" aria-label="View controls">
+            <button id="sortButton" class="ghost-button compact-button" type="button">Sort by performance</button>
+          </div>
+        </div>
+
+        <div id="emptyState" class="empty-state">
+          <h3>No stocks subscribed yet</h3>
+          <p>Choose a supported ticker above. Each client email keeps its own saved watchlist.</p>
+        </div>
+
+        <div id="quotesGrid" class="quotes-grid" aria-live="polite"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
